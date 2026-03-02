@@ -1,0 +1,17 @@
+-- Consulta 1: Total de vendas por produto e categoria
+SELECT produto,
+       Categoria,
+       SUM(Quantidade * Preco) AS Total_Vendas
+FROM vendas
+GROUP BY Produto, Categoria
+ORDER BY Total_Vendas DESC;
+
+--Consulta 2: Produto co menor quantidade vendida em junho de 2023
+SELECT Produto,
+       SUM(Quantidade) AS Total_Quantidade
+FROM vendas
+WHERE EXTRACT(MONTH FROM Data) = 6
+  AND EXTRACT(YEAR FROM Data) = 2023
+GROUP BY Produto
+ORDER BY Total_Quantidade ASC
+LIMIT 1;
